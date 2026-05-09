@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Details - Elvaria</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="country-bar">
+        <div class="container">
+            <div class="country-selector">
+                <span>🌍 Country:</span>
+                <select><option>🇩🇪 Deutschland</option><option>🇬🇧 United Kingdom</option></select>
+            </div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html"><h1>ELVARIA</h1></a></div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <main class="tour-detail-page">
+        <div class="container">
+            <div class="tour-detail-grid">
+                <div class="tour-detail-main">
+                    <div class="detail-image" style="background:linear-gradient(135deg,#0a1628,#1a3a5c);height:400px;display:flex;align-items:center;justify-content:center;color:white;font-size:80px;">🏰</div>
+                    <div class="detail-content">
+                        <div class="detail-badge">Best Seller</div>
+                        <h1>Grand Castle Tour - Full Day Experience</h1>
+                        <div class="detail-rating">⭐ 4.9 (21,945 reviews)</div>
+                        <p>Experience the majesty of Europe's most stunning castles on this full-day guided tour.</p>
+                        <div class="detail-info">
+                            <span>⏰ Duration: 10-11 hours</span>
+                            <span>🌍 Languages: EN, DE, FR</span>
+                            <span>✅ Free Cancellation</span>
+                            <span>🎟️ Mobile Ticket</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tour-detail-sidebar">
+                    <div class="booking-card">
+                        <div class="booking-price">
+                            <span class="from">from</span>
+                            <span class="price">$94</span>
+                            <span class="per">per person</span>
+                        </div>
+                        <form id="bookingForm" onsubmit="submitBooking(event)">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="tourDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Number of People</label>
+                                <select id="peopleCount">
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4 People</option>
+                                    <option value="5">5+ People</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp Number</label>
+                                <input type="tel" id="whatsapp" placeholder="+49 123 456 789" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" placeholder="your@email.com" required>
+                            </div>
+                            <button type="submit" class="btn-book-now">Book Now</button>
+                        </form>
+                        <p class="booking-note">🔒 Your information is secure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>© 2025 Elvaria. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div id="loading" class="loading" style="display:none;"><div class="spinner"></div><p>Processing booking...</p></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

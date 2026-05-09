@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elvaria - Book Your Perfect Tour Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Country Selector Bar -->
+    <div class="country-bar">
+        <div class="container">
+            <div class="country-selector">
+                <span>🌍 Select Your Country:</span>
+                <select id="countrySelect" onchange="changeCountry()">
+                    <option value="de">🇩🇪 Deutschland</option>
+                    <option value="uk">🇬🇧 United Kingdom</option>
+                    <option value="fr">🇫🇷 France</option>
+                    <option value="it">🇮🇹 Italia</option>
+                    <option value="ch">🇨🇭 Schweiz</option>
+                </select>
+            </div>
+            <div class="currency-selector">
+                <span>Currency:</span>
+                <select id="currencySelect">
+                    <option value="EUR">EUR €</option>
+                    <option value="GBP">GBP £</option>
+                    <option value="CHF">CHF Fr</option>
+                    <option value="USD">USD $</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>ELVARIA</h1>
+                <span>Premium Travel Experiences</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="active">Home</a>
+                <a href="#tours">Tours</a>
+                <a href="#deals">Deals</a>
+                <a href="#destinations">Destinations</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-signin">Sign In</button>
+                <button class="btn-booking">My Bookings</button>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover the World's Best Experiences</h1>
+                <p>Book unforgettable tours and activities across Europe</p>
+                
+                <!-- Search Box -->
+                <div class="search-box">
+                    <div class="search-field">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search for a place, tour, or activity...">
+                    </div>
+                    <div class="search-field">
+                        <span class="search-icon">📅</span>
+                        <input type="text" id="dateInput" placeholder="Select Dates" onfocus="this.type='date'" onblur="this.type='text'">
+                    </div>
+                    <button class="btn-search" onclick="searchTours()">Search Tours</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Tours -->
+    <section class="section" id="tours">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Tours & Experiences</h2>
+                <p>Handpicked experiences loved by travelers</p>
+            </div>
+            
+            <div class="tours-grid">
+                <!-- Tour 1 -->
+                <div class="tour-card">
+                    <div class="tour-badge">Best Seller</div>
+                    <div class="tour-image" style="background:linear-gradient(135deg,#0a1628,#1a3a5c);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🏰</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.9 (21,945 reviews)</div>
+                        <h3>Grand Castle Tour - Full Day Experience</h3>
+                        <div class="tour-details">
+                            <span>⏰ 10-11 hours</span>
+                            <span>✅ Free Cancellation</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$94</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('castle')">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Tour 2 -->
+                <div class="tour-card">
+                    <div class="tour-badge hot">Premium</div>
+                    <div class="tour-image" style="background:linear-gradient(135deg,#1a0a2e,#2c1a4e);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🚁</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.8 (8,492 reviews)</div>
+                        <h3>Luxury Helicopter Night Flight Tour</h3>
+                        <div class="tour-details">
+                            <span>⏰ 1-2 hours</span>
+                            <span>🍽️ Dinner Optional</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$99</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('helicopter')">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Tour 3 -->
+                <div class="tour-card">
+                    <div class="tour-image" style="background:linear-gradient(135deg,#0a2e1a,#1a4e2c);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🛶</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.7 (5,123 reviews)</div>
+                        <h3>Emerald Cave Kayak Adventure Tour</h3>
+                        <div class="tour-details">
+                            <span>⏰ 6 hours</span>
+                            <span>✅ Free Cancellation</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$89</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('kayak')">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Tour 4 - Drink Experience -->
+                <div class="tour-card">
+                    <div class="tour-badge">New</div>
+                    <div class="tour-image" style="background:linear-gradient(135deg,#2e0a1a,#4e1a2c);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🥂</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.6 (892 reviews)</div>
+                        <h3>Premium Lounge Experience with Drinks</h3>
+                        <div class="tour-details">
+                            <span>⏰ 1.5 hours</span>
+                            <span>🍸 Premium Drinks Included</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$69</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('lounge')">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Tour 5 -->
+                <div class="tour-card">
+                    <div class="tour-image" style="background:linear-gradient(135deg,#1a2e0a,#2c4e1a);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🏔️</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.9 (15,200 reviews)</div>
+                        <h3>Alps Mountain Hiking Experience</h3>
+                        <div class="tour-details">
+                            <span>⏰ 8 hours</span>
+                            <span>✅ Free Cancellation</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$129</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('alps')">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Tour 6 -->
+                <div class="tour-card">
+                    <div class="tour-badge">Sale</div>
+                    <div class="tour-image" style="background:linear-gradient(135deg,#0a1a2e,#1a2c4e);height:200px;display:flex;align-items:center;justify-content:center;color:white;font-size:50px;">🎨</div>
+                    <div class="tour-content">
+                        <div class="tour-rating">⭐ 4.8 (3,450 reviews)</div>
+                        <h3>Art & Museum Private Guided Tour</h3>
+                        <div class="tour-details">
+                            <span>⏰ 4 hours</span>
+                            <span>🎟️ Skip the Line</span>
+                        </div>
+                        <div class="tour-price">
+                            <span class="from">from</span>
+                            <span class="price">$79</span>
+                        </div>
+                        <button class="btn-book" onclick="bookTour('art')">Check Availability</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h3>Secure Booking</h3>
+                    <p>Your payments are encrypted and secure</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">✅</span>
+                    <h3>Free Cancellation</h3>
+                    <p>Cancel up to 24 hours before your tour</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h3>Mobile Tickets</h3>
+                    <p>Show your ticket on your phone</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>24/7 Support</h3>
+                    <p>We're here to help anytime</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h2>ELVARIA</h2>
+                    <p>Premium travel experiences across Europe. Book unforgettable tours and create lasting memories.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Popular Destinations</h4>
+                    <a href="#">Germany Tours</a>
+                    <a href="#">UK Experiences</a>
+                    <a href="#">France Tours</a>
+                    <a href="#">Italy Adventures</a>
+                    <a href="#">Switzerland Trips</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#tours">All Tours</a>
+                    <a href="#deals">Special Deals</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📧 info@elvaria.com</p>
+                    <p>📱 +49 123 456 789</p>
+                    <p>🕐 24/7 Customer Support</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Elvaria. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Bar -->
+    <div class="cookie-bar" id="cookieBar">
+        <p>We use cookies to enhance your experience. By clicking "Accept All", you agree to our <a href="#">Privacy Policy</a>.</p>
+        <div class="cookie-btns">
+            <button onclick="acceptCookies()" class="cookie-accept">Accept All</button>
+            <button onclick="rejectCookies()" class="cookie-reject">Settings</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

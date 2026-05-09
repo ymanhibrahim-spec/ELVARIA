@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - Elvaria</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="country-bar">
+        <div class="container"><span>✅ Booking Confirmed</span></div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html"><h1>ELVARIA</h1></a></div>
+        </div>
+    </header>
+
+    <main class="booking-page">
+        <div class="container">
+            <div class="booking-container text-center" style="max-width:550px;">
+                <div class="confirmation-icon">✅</div>
+                <h1 style="color:#16a34a;margin:20px 0;">Booking Confirmed!</h1>
+                <p style="color:#64748b;margin-bottom:10px;">Thank you for your booking.</p>
+                <p style="color:#64748b;">Your booking reference number:</p>
+                <div class="ref-number" id="refNumber">ELV-2025-001234</div>
+                
+                <div class="confirmation-details">
+                    <h3>Booking Details</h3>
+                    <p>🏰 Grand Castle Tour</p>
+                    <p>📅 Date: <span id="confirmDate"></span></p>
+                    <p>👥 People: <span id="confirmPeople"></span></p>
+                    <p>💰 Total: <span id="confirmPrice"></span></p>
+                </div>
+                
+                <p style="color:#64748b;margin:20px 0;">You will receive a confirmation via WhatsApp shortly.</p>
+                
+                <a href="index.html" class="btn-primary" style="display:inline-block;text-decoration:none;">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>© 2025 Elvaria. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('refNumber').textContent = 'ELV-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 900000 + 100000);
+    </script>
+</body>
+</html>

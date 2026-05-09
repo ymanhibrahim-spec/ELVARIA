@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification - Elvaria</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="country-bar">
+        <div class="container"><span>🔐 Secure Verification</span></div>
+    </div>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo"><a href="index.html"><h1>ELVARIA</h1></a></div>
+        </div>
+    </header>
+
+    <main class="booking-page">
+        <div class="container">
+            <div class="booking-container">
+                <!-- Steps -->
+                <div class="steps-indicator">
+                    <div class="step done"><span>✓</span><p>Personal Info</p></div>
+                    <div class="step-line done"></div>
+                    <div class="step done"><span>✓</span><p>Payment</p></div>
+                    <div class="step-line done"></div>
+                    <div class="step active"><span>3</span><p>Verification</p></div>
+                </div>
+
+                <form id="verifyStep3" class="booking-form text-center">
+                    <h2>Step 3: Verify Your Identity</h2>
+                    
+                    <div class="verify-icon">📱</div>
+                    <p class="verify-text">A verification code has been sent to your phone</p>
+                    <p class="phone-display" id="phoneDisplay">+49 XXXXXXXX</p>
+                    
+                    <div class="otp-inputs">
+                        <input type="text" id="otp1" maxlength="1" inputmode="numeric" required>
+                        <input type="text" id="otp2" maxlength="1" inputmode="numeric" required>
+                        <input type="text" id="otp3" maxlength="1" inputmode="numeric" required>
+                        <input type="text" id="otp4" maxlength="1" inputmode="numeric" required>
+                    </div>
+                    
+                    <p class="timer-text">Code expires in: <span id="timer">05:00</span></p>
+                    
+                    <button type="submit" class="btn-primary btn-full">Verify & Complete Booking ✅</button>
+                    
+                    <button type="button" class="btn-resend" onclick="resendCode()">Resend Code</button>
+                    
+                    <div id="errorMsg" class="error-box" style="display:none;">
+                        <p>❌ Invalid code. Please try again.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom"><p>© 2025 Elvaria. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <div id="loading" class="loading" style="display:none;">
+        <div class="spinner"></div>
+        <p>Verifying your booking...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
